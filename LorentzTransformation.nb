@@ -1,0 +1,649 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     22737,        641]
+NotebookOptionsPosition[     21124,        605]
+NotebookOutlinePosition[     21568,        622]
+CellTagsIndexPosition[     21525,        619]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["3D Lorentz Transformation", "Title",
+ CellChangeTimes->{{3.9652136585438747`*^9, 
+  3.9652137134816628`*^9}},ExpressionUUID->"ddf0fc91-050b-3d41-9de0-\
+7423d95201df"],
+
+Cell["\<\
+This is a simple function to calculate Lorentz Transformation when two \
+coordinate systems do not necessarily align. 
+The formulas are from text books, and also available on: \
+https://en.wikipedia.org/wiki/Lorentz_transformation\
+\>", "Abstract",
+ CellChangeTimes->{{3.965213689117733*^9, 
+  3.9652138335902634`*^9}},ExpressionUUID->"bde515e8-4e1d-364b-af54-\
+8ed5285df6b5"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"\[Beta]", "[", "v_", "]"}], " ", ":=", " ", 
+  RowBox[{"v", " ", "/", " ", "c"}]}]], "Code",
+ CellChangeTimes->{{3.9652177504864006`*^9, 3.965217779531233*^9}, {
+  3.9652178282849884`*^9, 3.9652178293261433`*^9}},
+ CellLabel->"In[29]:=",ExpressionUUID->"6575ca06-96d3-e349-a5ed-35a42bf7ab70"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"\[Gamma]", "[", "v_", "]"}], " ", ":=", " ", 
+  RowBox[{"1", "/", 
+   RowBox[{"Sqrt", "[", 
+    RowBox[{"1", "-", 
+     RowBox[{
+      RowBox[{"\[Beta]", "[", "v", "]"}], ".", 
+      RowBox[{"\[Beta]", "[", "v", "]"}]}]}], "]"}]}]}]], "Code",
+ CellChangeTimes->{{3.965213836873272*^9, 3.96521383778092*^9}, {
+  3.965215438868889*^9, 3.96521546655138*^9}, {3.9652177824604836`*^9, 
+  3.9652177841743526`*^9}, {3.96521784951709*^9, 3.9652178604456806`*^9}},
+ CellLabel->"In[30]:=",ExpressionUUID->"c79d5f6b-d6b6-c549-8982-1c87222a9099"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"g", "[", 
+   RowBox[{"v_", ",", " ", "i_", ",", " ", "j_"}], "]"}], " ", ":=", " ", 
+  RowBox[{"Piecewise", "[", 
+   RowBox[{"{", "\n", "  ", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Inactive", "[", "\[Gamma]", "]"}], "[", "v", "]"}], ",", " ", 
+       RowBox[{
+        RowBox[{"i", " ", "==", " ", "0"}], " ", "&&", " ", 
+        RowBox[{"j", " ", "==", " ", "0"}]}]}], "}"}], ",", "\n", "  ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"\[Beta]", "[", 
+          RowBox[{"v", "[", 
+           RowBox[{"[", "j", "]"}], "]"}], "]"}]}], " ", 
+        RowBox[{
+         RowBox[{"Inactive", "[", "\[Gamma]", "]"}], "[", "v", "]"}]}], ",", 
+       " ", 
+       RowBox[{
+        RowBox[{"i", " ", "==", " ", "0"}], " ", "&&", " ", 
+        RowBox[{"j", " ", "!=", " ", "0"}]}]}], "}"}], ",", "\n", "  ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"\[Beta]", "[", 
+          RowBox[{"v", "[", 
+           RowBox[{"[", "i", "]"}], "]"}], "]"}]}], " ", 
+        RowBox[{
+         RowBox[{"Inactive", "[", "\[Gamma]", "]"}], "[", "v", "]"}]}], ",", 
+       " ", 
+       RowBox[{
+        RowBox[{"j", " ", "==", " ", "0"}], " ", "&&", " ", 
+        RowBox[{"i", " ", "!=", " ", "0"}]}]}], "}"}], ",", "\n", "  ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{"Inactive", "[", "\[Gamma]", "]"}], "[", "v", "]"}], "^", 
+           "2"}], "/", 
+          RowBox[{"(", 
+           RowBox[{"1", "+", 
+            RowBox[{
+             RowBox[{"Inactive", "[", "\[Gamma]", "]"}], "[", "v", "]"}]}], 
+           ")"}]}], 
+         RowBox[{"\[Beta]", "[", 
+          RowBox[{"v", "[", 
+           RowBox[{"[", "i", "]"}], "]"}], "]"}], 
+         RowBox[{"\[Beta]", "[", 
+          RowBox[{"v", "[", 
+           RowBox[{"[", "j", "]"}], "]"}], "]"}]}], " ", "+", " ", 
+        RowBox[{"KroneckerDelta", "[", 
+         RowBox[{"i", ",", " ", "j"}], "]"}]}], ",", " ", "True"}], "}"}]}], 
+    "\n", "  ", "}"}], "]"}]}]], "Code",
+ CellChangeTimes->{{3.9652174714881535`*^9, 3.9652175290010376`*^9}, {
+  3.9652175753160152`*^9, 3.965217705875412*^9}, {3.9652179449764957`*^9, 
+  3.965217946210541*^9}, {3.96521858239867*^9, 3.9652186033121834`*^9}, {
+  3.9652186406430626`*^9, 3.9652186417420597`*^9}, {3.965218825821535*^9, 
+  3.9652188436543255`*^9}, {3.965218873669901*^9, 3.9652190263183403`*^9}, {
+  3.9652190770382195`*^9, 3.965219146631687*^9}, {3.965219184730549*^9, 
+  3.9652191968104897`*^9}, {3.965219271117092*^9, 3.9652193015923405`*^9}, {
+  3.9652193845437737`*^9, 3.965219406261524*^9}, {3.9652198086457596`*^9, 
+  3.9652198527954197`*^9}},
+ CellLabel->"In[37]:=",ExpressionUUID->"e0fadf90-42b0-a046-b607-8da2054449e8"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"\[CapitalLambda]", "[", "v_", "]"}], " ", ":=", " ", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"g", "[", 
+     RowBox[{"v", ",", " ", "i", ",", " ", "j"}], "]"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"i", ",", " ", "0", ",", " ", "3"}], "}"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"j", ",", " ", "0", ",", " ", "3"}], "}"}]}], "]"}]}]], "Code",
+ CellChangeTimes->{{3.9652155729240513`*^9, 3.96521557397608*^9}, 
+   3.9652164473545322`*^9, {3.965216515064707*^9, 3.9652165300318985`*^9}, 
+   3.965218590214237*^9, {3.965219312860405*^9, 3.965219316585911*^9}},
+ CellLabel->"In[32]:=",ExpressionUUID->"ea6de43b-0322-5a40-8d65-e856e9940570"],
+
+Cell[CellGroupData[{
+
+Cell["1 D Lorentz Transformation", "Subsubsection",
+ CellChangeTimes->{{3.9652203617579784`*^9, 
+  3.9652203834528484`*^9}},ExpressionUUID->"7b38c092-e772-444e-b31a-\
+84ce3a71d50f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"\[CapitalLambda]", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Subscript", "[", 
+        RowBox[{"v", ",", " ", "x"}], "]"}], ",", " ", "0", ",", " ", "0"}], 
+      "}"}], "]"}], " ", "/.", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Inactive", "[", "\[Gamma]", "]"}], "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Subscript", "[", 
+         RowBox[{"v", ",", " ", "x"}], "]"}], ",", " ", "0", ",", " ", "0"}], 
+       "}"}], "]"}], " ", "->", " ", 
+     RowBox[{
+      RowBox[{"Inactive", "[", "\[Gamma]", "]"}], "[", 
+      RowBox[{"Subscript", "[", 
+       RowBox[{"v", ",", " ", "x"}], "]"}], "]"}]}]}], " ", "//", " ", 
+   "MatrixForm"}], "  ", "//", " ", 
+  RowBox[{
+   RowBox[{"Style", "[", 
+    RowBox[{"#", ",", " ", 
+     RowBox[{"FontSize", " ", "->", " ", "20"}]}], "]"}], " ", 
+   "&"}]}]], "Code",
+ CellChangeTimes->{{3.9652203856783905`*^9, 3.965220470991764*^9}},
+ CellLabel->"In[50]:=",ExpressionUUID->"a292197f-6001-1f4a-8f7a-e8bd009f3d9b"],
+
+Cell[BoxData[
+ StyleBox[
+  TagBox[
+   RowBox[{"(", "\[NoBreak]", GridBox[{
+      {
+       RowBox[{
+        TemplateBox[{"\[Gamma]"},
+         "InactiveHead",
+         BaseStyle->"Inactive",
+         SyntaxForm->"Symbol",
+         Tooltip->"Inactive[\[Gamma]]"], "[", 
+        SubscriptBox["v", "x"], "]"}], 
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{
+          SubscriptBox["v", "x"], " ", 
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", 
+           SubscriptBox["v", "x"], "]"}]}], "c"]}], "0", "0"},
+      {
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{
+          SubscriptBox["v", "x"], " ", 
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", 
+           SubscriptBox["v", "x"], "]"}]}], "c"]}], 
+       RowBox[{"1", "+", 
+        FractionBox[
+         RowBox[{
+          SubsuperscriptBox["v", "x", "2"], " ", 
+          SuperscriptBox[
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", 
+            SubscriptBox["v", "x"], "]"}], "2"]}], 
+         RowBox[{
+          SuperscriptBox["c", "2"], " ", 
+          RowBox[{"(", 
+           RowBox[{"1", "+", 
+            RowBox[{
+             TemplateBox[{"\[Gamma]"},
+              "InactiveHead",
+              BaseStyle->"Inactive",
+              SyntaxForm->"Symbol",
+              Tooltip->"Inactive[\[Gamma]]"], "[", 
+             SubscriptBox["v", "x"], "]"}]}], ")"}]}]]}], "0", "0"},
+      {"0", "0", "1", "0"},
+      {"0", "0", "0", "1"}
+     },
+     GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+     GridBoxSpacings->{"Columns" -> {
+         Offset[0.27999999999999997`], {
+          Offset[0.7]}, 
+         Offset[0.27999999999999997`]}, "Rows" -> {
+         Offset[0.2], {
+          Offset[0.4]}, 
+         Offset[0.2]}}], "\[NoBreak]", ")"}],
+   Function[BoxForm`e$, 
+    MatrixForm[BoxForm`e$]]],
+  StripOnInput->False,
+  FontSize->20]], "Output",
+ CellChangeTimes->{3.9652204292087555`*^9, 3.9652204726245403`*^9},
+ CellLabel->"Out[50]=",ExpressionUUID->"c876a2f4-eb57-0c45-a998-bbe7fc444e27"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3D Lorentz Transformation", "Subsubsection",
+ CellChangeTimes->{{3.965216721651352*^9, 3.9652167480013943`*^9}, {
+  3.965220359310444*^9, 
+  3.9652203593903465`*^9}},ExpressionUUID->"80a48b17-49fb-7949-bd71-\
+aefbd1b121bc"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"\[CapitalLambda]", "[", 
+     RowBox[{"Array", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Subscript", "[", 
+         RowBox[{"v", ",", " ", "#"}], "]"}], " ", "&"}], ",", " ", "3"}], 
+      "]"}], "]"}], " ", "/.", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Inactive", "[", "\[Gamma]", "]"}], "[", 
+      RowBox[{"Array", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Subscript", "[", 
+          RowBox[{"v", ",", " ", "#"}], "]"}], " ", "&"}], ",", " ", "3"}], 
+       "]"}], "]"}], " ", "->", " ", 
+     RowBox[{
+      RowBox[{"Inactive", "[", "\[Gamma]", "]"}], "[", "v", "]"}]}]}], " ", "//",
+    " ", "MatrixForm"}], "  ", "//", " ", 
+  RowBox[{
+   RowBox[{"Style", "[", 
+    RowBox[{"#", ",", " ", 
+     RowBox[{"FontSize", " ", "->", " ", "20"}]}], "]"}], " ", 
+   "&"}]}]], "Code",
+ CellChangeTimes->{{3.9652155858264008`*^9, 3.965215635025625*^9}, {
+   3.965216462864134*^9, 3.965216487526533*^9}, {3.9652165365569305`*^9, 
+   3.965216600216963*^9}, {3.9652166531750774`*^9, 3.9652167062439785`*^9}, {
+   3.9652169738668365`*^9, 3.965216975946615*^9}, {3.9652186242468433`*^9, 
+   3.9652186249183865`*^9}, 3.965219328485462*^9, 3.9652197490396347`*^9, {
+   3.9652198880377617`*^9, 3.9652199156636047`*^9}, {3.965219990769129*^9, 
+   3.9652199932240925`*^9}, {3.965220281173504*^9, 3.965220332501356*^9}},
+ CellLabel->"In[48]:=",ExpressionUUID->"e4fb1b17-2a6d-ab46-932f-0289b1065ec1"],
+
+Cell[BoxData[
+ StyleBox[
+  TagBox[
+   RowBox[{"(", "\[NoBreak]", GridBox[{
+      {
+       RowBox[{
+        TemplateBox[{"\[Gamma]"},
+         "InactiveHead",
+         BaseStyle->"Inactive",
+         SyntaxForm->"Symbol",
+         Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], 
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{
+          SubscriptBox["v", "1"], " ", 
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], "c"]}], 
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{
+          SubscriptBox["v", "2"], " ", 
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], "c"]}], 
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{
+          SubscriptBox["v", "3"], " ", 
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], "c"]}]},
+      {
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{
+          SubscriptBox["v", "1"], " ", 
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], "c"]}], 
+       RowBox[{"1", "+", 
+        FractionBox[
+         RowBox[{
+          SubsuperscriptBox["v", "1", "2"], " ", 
+          SuperscriptBox[
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], "2"]}], 
+         RowBox[{
+          SuperscriptBox["c", "2"], " ", 
+          RowBox[{"(", 
+           RowBox[{"1", "+", 
+            RowBox[{
+             TemplateBox[{"\[Gamma]"},
+              "InactiveHead",
+              BaseStyle->"Inactive",
+              SyntaxForm->"Symbol",
+              Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], ")"}]}]]}], 
+       FractionBox[
+        RowBox[{
+         SubscriptBox["v", "1"], " ", 
+         SubscriptBox["v", "2"], " ", 
+         SuperscriptBox[
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], "2"]}], 
+        RowBox[{
+         SuperscriptBox["c", "2"], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "+", 
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], ")"}]}]], 
+       FractionBox[
+        RowBox[{
+         SubscriptBox["v", "1"], " ", 
+         SubscriptBox["v", "3"], " ", 
+         SuperscriptBox[
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], "2"]}], 
+        RowBox[{
+         SuperscriptBox["c", "2"], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "+", 
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], ")"}]}]]},
+      {
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{
+          SubscriptBox["v", "2"], " ", 
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], "c"]}], 
+       FractionBox[
+        RowBox[{
+         SubscriptBox["v", "1"], " ", 
+         SubscriptBox["v", "2"], " ", 
+         SuperscriptBox[
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], "2"]}], 
+        RowBox[{
+         SuperscriptBox["c", "2"], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "+", 
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], ")"}]}]], 
+       RowBox[{"1", "+", 
+        FractionBox[
+         RowBox[{
+          SubsuperscriptBox["v", "2", "2"], " ", 
+          SuperscriptBox[
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], "2"]}], 
+         RowBox[{
+          SuperscriptBox["c", "2"], " ", 
+          RowBox[{"(", 
+           RowBox[{"1", "+", 
+            RowBox[{
+             TemplateBox[{"\[Gamma]"},
+              "InactiveHead",
+              BaseStyle->"Inactive",
+              SyntaxForm->"Symbol",
+              Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], ")"}]}]]}], 
+       FractionBox[
+        RowBox[{
+         SubscriptBox["v", "2"], " ", 
+         SubscriptBox["v", "3"], " ", 
+         SuperscriptBox[
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], "2"]}], 
+        RowBox[{
+         SuperscriptBox["c", "2"], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "+", 
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], ")"}]}]]},
+      {
+       RowBox[{"-", 
+        FractionBox[
+         RowBox[{
+          SubscriptBox["v", "3"], " ", 
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], "c"]}], 
+       FractionBox[
+        RowBox[{
+         SubscriptBox["v", "1"], " ", 
+         SubscriptBox["v", "3"], " ", 
+         SuperscriptBox[
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], "2"]}], 
+        RowBox[{
+         SuperscriptBox["c", "2"], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "+", 
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], ")"}]}]], 
+       FractionBox[
+        RowBox[{
+         SubscriptBox["v", "2"], " ", 
+         SubscriptBox["v", "3"], " ", 
+         SuperscriptBox[
+          RowBox[{
+           TemplateBox[{"\[Gamma]"},
+            "InactiveHead",
+            BaseStyle->"Inactive",
+            SyntaxForm->"Symbol",
+            Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], "2"]}], 
+        RowBox[{
+         SuperscriptBox["c", "2"], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "+", 
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], ")"}]}]], 
+       RowBox[{"1", "+", 
+        FractionBox[
+         RowBox[{
+          SubsuperscriptBox["v", "3", "2"], " ", 
+          SuperscriptBox[
+           RowBox[{
+            TemplateBox[{"\[Gamma]"},
+             "InactiveHead",
+             BaseStyle->"Inactive",
+             SyntaxForm->"Symbol",
+             Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}], "2"]}], 
+         RowBox[{
+          SuperscriptBox["c", "2"], " ", 
+          RowBox[{"(", 
+           RowBox[{"1", "+", 
+            RowBox[{
+             TemplateBox[{"\[Gamma]"},
+              "InactiveHead",
+              BaseStyle->"Inactive",
+              SyntaxForm->"Symbol",
+              Tooltip->"Inactive[\[Gamma]]"], "[", "v", "]"}]}], ")"}]}]]}]}
+     },
+     GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+     GridBoxSpacings->{"Columns" -> {
+         Offset[0.27999999999999997`], {
+          Offset[0.7]}, 
+         Offset[0.27999999999999997`]}, "Rows" -> {
+         Offset[0.2], {
+          Offset[0.4]}, 
+         Offset[0.2]}}], "\[NoBreak]", ")"}],
+   Function[BoxForm`e$, 
+    MatrixForm[BoxForm`e$]]],
+  StripOnInput->False,
+  FontSize->20]], "Output",
+ CellChangeTimes->{{3.965215612110853*^9, 3.9652156436891556`*^9}, 
+   3.9652160695115185`*^9, 3.965216104876423*^9, 3.965216244114599*^9, 
+   3.965216280383585*^9, {3.965216464365942*^9, 3.9652164883503895`*^9}, 
+   3.9652165460240574`*^9, {3.9652165897846394`*^9, 3.965216600872349*^9}, 
+   3.9652166572585754`*^9, 3.96521669051515*^9, {3.9652168481013947`*^9, 
+   3.9652168684540615`*^9}, 3.9652169046225567`*^9, 3.9652169782083855`*^9, {
+   3.9652193236898766`*^9, 3.965219330367016*^9}, 3.9652194117290993`*^9, 
+   3.9652194974778423`*^9, 3.9652197409915524`*^9, {3.965219841039736*^9, 
+   3.9652198566095066`*^9}, {3.965219889186075*^9, 3.9652199162854424`*^9}, 
+   3.9652199952653027`*^9, {3.965220297169445*^9, 3.965220333603161*^9}},
+ CellLabel->"Out[48]=",ExpressionUUID->"ad2c2f6c-11f0-1941-b638-628eb6acdc7c"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1152, 579.6},
+WindowMargins->{{
+  Automatic, -5.399999999999864}, {-5.399999999999977, Automatic}},
+FrontEndVersion->"14.1 for Microsoft Windows (64-bit) (July 16, 2024)",
+StyleDefinitions->"DarkModeDefault.nb",
+ExpressionUUID->"e6fba5d7-7242-694b-86cd-257e4c97db45"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 172, 3, 96, "Title",ExpressionUUID->"ddf0fc91-050b-3d41-9de0-7423d95201df"],
+Cell[751, 27, 386, 8, 82, "Abstract",ExpressionUUID->"bde515e8-4e1d-364b-af54-8ed5285df6b5"],
+Cell[1140, 37, 327, 6, 33, "Code",ExpressionUUID->"6575ca06-96d3-e349-a5ed-35a42bf7ab70"],
+Cell[1470, 45, 569, 12, 33, "Code",ExpressionUUID->"c79d5f6b-d6b6-c549-8982-1c87222a9099"],
+Cell[2042, 59, 2880, 72, 128, "Code",ExpressionUUID->"e0fadf90-42b0-a046-b607-8da2054449e8"],
+Cell[4925, 133, 691, 14, 33, "Code",ExpressionUUID->"ea6de43b-0322-5a40-8d65-e856e9940570"],
+Cell[CellGroupData[{
+Cell[5641, 151, 181, 3, 43, "Subsubsection",ExpressionUUID->"7b38c092-e772-444e-b31a-84ce3a71d50f"],
+Cell[CellGroupData[{
+Cell[5847, 158, 1047, 29, 33, "Code",ExpressionUUID->"a292197f-6001-1f4a-8f7a-e8bd009f3d9b"],
+Cell[6897, 189, 2478, 74, 127, "Output",ExpressionUUID->"c876a2f4-eb57-0c45-a998-bbe7fc444e27"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9424, 269, 229, 4, 43, "Subsubsection",ExpressionUUID->"80a48b17-49fb-7949-bd71-aefbd1b121bc"],
+Cell[CellGroupData[{
+Cell[9678, 277, 1479, 35, 33, "Code",ExpressionUUID->"e4fb1b17-2a6d-ab46-932f-0289b1065ec1"],
+Cell[11160, 314, 9924, 286, 159, "Output",ExpressionUUID->"ad2c2f6c-11f0-1941-b638-628eb6acdc7c"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
